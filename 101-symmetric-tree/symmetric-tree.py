@@ -6,9 +6,8 @@
 #         self.right = right
 class Solution:
     def isSymmetric(self, root: TreeNode | None) -> bool:
-        def check(a, b):
+        def check(a,b):
             if not a or not b:
                 return a is b
-            return a.val == b.val and check(a.left, b.right) and check(a.right, b.left)
-
-        return not root or check(root.left, root.right)
+            return a.val==b.val and check(a.left,b.right) and check(a.right,b.left)
+        return not root or check(root.left,root.right)
